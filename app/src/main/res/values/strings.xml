@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">EmpireVerse</string>
+    <string name="brand_title">EMPIREVERSE</string>
+    <string name="brand_subtitle">GLOBAL BUSINESS EMPIRE</string>
+    <string name="brand_tagline">Build an Empire. Own the World.</string>
+    <string name="developer_name">AMBITION</string>
+    <string name="developer_tagline">Driven by Vision. Built for the Future.</string>
+    <string name="founder_name">Mr. Sujal Thakkar</string>
+    <string name="founder_title">FOUNDER OF AMBITION</string>
+    <string name="founder_tribute">Visionary Founder &amp; Creative Architect of AMBITION</string>
+    <string name="intro_narrative">Every empire begins with an idea. Every great leader starts somewhere. Your journey begins today.</string>
+    <string name="about_official_copy">EMPIREVERSE is a business simulation experience developed and presented by AMBITION.\n\nBuilt around ambition, strategy, innovation, and the spirit of entrepreneurship, EMPIREVERSE invites players to build businesses, manage global operations, explore international markets, and create their own business empires.\n\nOur vision is to create immersive digital experiences that inspire players to think bigger, make smarter decisions, and explore limitless possibilities.</string>
+    <string name="about_copyright">© AMBITION. All rights reserved.</string>
+</resources>

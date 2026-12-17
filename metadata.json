@@ -1,0 +1,6 @@
+{
+  "name": "EmpireVerse",
+  "description": "Global Business Empire Simulator — Build an Empire. Own the World. Developed by AMBITION.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

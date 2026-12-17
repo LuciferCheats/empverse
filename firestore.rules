@@ -1,0 +1,224 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.ceoName is string && data.ceoName.size() >= 1 && data.ceoName.size() <= 40 &&
+             data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 50 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 120)) &&
+             data.level is int && data.level >= 1 && data.level <= 1000 &&
+             data.xp is int && data.xp >= 0 &&
+             data.reputation is int && data.reputation >= 0 && data.reputation <= 100 &&
+             data.cash is number && data.cash >= 0 &&
+             data.gold is int && data.gold >= 0 &&
+             data.netWorth is number && data.netWorth >= 0 &&
+             data.hqLevel is int && data.hqLevel >= 1 && data.hqLevel <= 6 &&
+             data.activeCityId is string && data.activeCityId.size() >= 1 && data.activeCityId.size() <= 32 &&
+             data.loanBalance is number && data.loanBalance >= 0 &&
+             isBoundedStringList(data.unlockedCities, 12) &&
+             isBoundedStringList(data.unlockedAchievements, 40) &&
+             isBoundedStringList(data.ownedLuxuryIds, 40) &&
+             isBoundedStringList(data.ownedPropertyIds, 40) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidBusiness(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 32 &&
+             data.typeId is string && data.typeId.size() >= 1 && data.typeId.size() <= 40 &&
+             data.cityId is string && data.cityId.size() >= 1 && data.cityId.size() <= 32 &&
+             data.plotId is string && data.plotId.size() >= 1 && data.plotId.size() <= 32 &&
+             data.level is int && data.level >= 1 && data.level <= 20 &&
+             data.priceMultiplier is number && data.priceMultiplier >= 0.5 && data.priceMultiplier <= 2.5 &&
+             data.inventory is int && data.inventory >= 0 && data.inventory <= 100000 &&
+             data.maxInventory is int && data.maxInventory >= 1 && data.maxInventory <= 100000 &&
+             data.customerSatisfaction is int && data.customerSatisfaction >= 0 && data.customerSatisfaction <= 100 &&
+             data.productivity is number && data.productivity >= 0.1 && data.productivity <= 5.0 &&
+             data.purchasePrice is number && data.purchasePrice >= 0 &&
+             data.valuation is number && data.valuation >= 0 &&
+             data.revenuePerHour is number && data.revenuePerHour >= 0 &&
+             data.expensePerHour is number && data.expensePerHour >= 0 &&
+             data.open24Hours is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidEmployee(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 50 &&
+             data.role is string && data.role.size() >= 1 && data.role.size() <= 40 &&
+             data.businessId is string && data.businessId.size() <= 64 &&
+             data.salaryPerHour is number && data.salaryPerHour >= 0 &&
+             data.skill is int && data.skill >= 1 && data.skill <= 100 &&
+             data.productivity is int && data.productivity >= 1 && data.productivity <= 100 &&
+             data.experience is int && data.experience >= 0 && data.experience <= 100 &&
+             data.performance is int && data.performance >= 1 && data.performance <= 100 &&
+             data.satisfaction is int && data.satisfaction >= 0 && data.satisfaction <= 100 &&
+             data.level is int && data.level >= 1 && data.level <= 10 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 32 &&
+             data.amount is number && data.amount >= 0 &&
+             data.income is bool &&
+             data.cityId is string && data.cityId.size() >= 1 && data.cityId.size() <= 32 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'ceoName', 'companyName', 'level', 'xp', 'reputation',
+                         'cash', 'gold', 'netWorth', 'hqLevel', 'activeCityId', 'loanBalance',
+                         'unlockedCities', 'unlockedAchievements', 'ownedLuxuryIds', 'ownedPropertyIds',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'ceoName', 'companyName', 'email', 'level', 'xp', 'reputation',
+                         'cash', 'gold', 'netWorth', 'hqLevel', 'activeCityId', 'loanBalance',
+                         'unlockedCities', 'unlockedAchievements', 'ownedLuxuryIds', 'ownedPropertyIds',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'ceoName', 'companyName', 'email', 'level', 'xp', 'reputation',
+                         'cash', 'gold', 'netWorth', 'hqLevel', 'activeCityId', 'loanBalance',
+                         'unlockedCities', 'unlockedAchievements', 'ownedLuxuryIds', 'ownedPropertyIds',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /businesses/{businessId} {
+        allow get: if isOwner(userId) && isValidId(businessId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(businessId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'industry', 'typeId', 'cityId', 'plotId',
+                           'level', 'priceMultiplier', 'inventory', 'maxInventory',
+                           'customerSatisfaction', 'productivity', 'purchasePrice',
+                           'valuation', 'revenuePerHour', 'expensePerHour', 'open24Hours',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'industry', 'typeId', 'cityId', 'plotId',
+                           'level', 'priceMultiplier', 'inventory', 'maxInventory',
+                           'customerSatisfaction', 'productivity', 'purchasePrice',
+                           'valuation', 'revenuePerHour', 'expensePerHour', 'open24Hours',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidBusiness(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(businessId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidBusiness(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'level', 'priceMultiplier', 'inventory', 'maxInventory',
+                           'customerSatisfaction', 'productivity', 'valuation',
+                           'revenuePerHour', 'expensePerHour', 'open24Hours', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(businessId);
+      }
+
+      match /employees/{employeeId} {
+        allow get: if isOwner(userId) && isValidId(employeeId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(employeeId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'name', 'role', 'businessId', 'salaryPerHour',
+                           'skill', 'productivity', 'experience', 'performance',
+                           'satisfaction', 'level', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'name', 'role', 'businessId', 'salaryPerHour',
+                           'skill', 'productivity', 'experience', 'performance',
+                           'satisfaction', 'level', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidEmployee(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(employeeId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidEmployee(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'role', 'businessId', 'salaryPerHour', 'skill',
+                           'productivity', 'experience', 'performance',
+                           'satisfaction', 'level', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(employeeId);
+      }
+
+      match /transactions/{transactionId} {
+        allow get: if isOwner(userId) && isValidId(transactionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(transactionId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'category', 'amount', 'income', 'cityId', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'category', 'amount', 'income', 'cityId', 'createdAt'
+                         ]) &&
+                         isValidTransaction(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(transactionId);
+      }
+    }
+  }
+}

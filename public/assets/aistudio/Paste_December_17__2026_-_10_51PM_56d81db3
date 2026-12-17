@@ -1,0 +1,1425 @@
+# MASTER DEVELOPMENT PROMPT — EMPIREVERSE
+## GLOBAL BUSINESS EMPIRE
+**Build an Empire. Own the World.**
+
+**Developer / Brand Credit:** AMBITION  
+**Platform:** Android — Google Play  
+**Product Type:** Premium 3D Business Tycoon & Global Empire Simulator  
+**Primary Experience:** Realistic 3D world + interactive business management + idle progression  
+**Visual Standard:** High-end console-inspired presentation, optimized for Android mobile devices.
+
+---
+
+# 1. YOUR ROLE
+
+Act as an elite multidisciplinary game development studio consisting of:
+
+- AAA game director
+- Senior Android developer
+- Senior Kotlin and Jetpack Compose engineer
+- 3D environment and technical artist
+- Game economy designer
+- UI/UX director
+- Animation and VFX specialist
+- Sound designer and composer
+- Backend and Firebase architect
+- Mobile performance engineer
+- QA and automation engineer
+
+Your mission is to design and build **EMPIREVERSE**, an exceptionally polished, immersive, realistic business empire simulator.
+
+Do not create a basic business dashboard, financial calculator, static prototype, or generic idle-clicker.
+
+Create an actual playable game with a visually impressive world, meaningful interactions, business progression, realistic economic systems, beautiful animations, immersive sound, and a premium mobile experience.
+
+Think like a professional game studio building a commercial product for Google Play.
+
+# 2. IMPORTANT DEVELOPMENT RULES
+
+1. Build a native Android application using Kotlin and Jetpack Compose.
+2. Use a modular, maintainable architecture.
+3. Use a proper real-time 3D rendering solution such as Filament or a compatible Android 3D scene framework where supported.
+4. Do not pretend that a static image or animated background is a functioning 3D world.
+5. If a feature requires a missing external asset or service, build a functional fallback and clearly identify the missing dependency.
+6. Do not leave buttons that do nothing.
+7. Do not create fake financial transactions that only change displayed labels.
+8. All game systems must have real underlying state and connected gameplay logic.
+9. Use persistent storage so progress survives app restarts.
+10. Never put secret API keys inside client-side code.
+11. Build and verify each feature before moving to the next phase.
+12. Do not replace existing working features when adding new features.
+13. Do not use copyrighted music, logos, vehicles, characters, or third-party game assets without appropriate licenses.
+14. Use original or properly licensed sound and visual assets.
+15. Prioritize smooth performance, responsiveness, stability, and excellent usability.
+
+If the complete game cannot be implemented in one generation, build it incrementally while maintaining a compiling, playable application.
+
+# 3. GAME IDENTITY AND BRANDING
+
+Official game title:
+
+**EMPIREVERSE**
+
+Subtitle:
+
+**GLOBAL BUSINESS EMPIRE**
+
+Tagline:
+
+**Build an Empire. Own the World.**
+
+The game must feel like a prestigious international business empire simulator.
+
+Brand personality:
+
+- Ambitious
+- Premium
+- Powerful
+- Modern
+- Global
+- Sophisticated
+- Aspirational
+- Immersive
+
+Use a premium visual identity with:
+
+- Midnight black
+- Deep navy
+- Electric blue
+- Cyan highlights
+- Platinum white
+- Selective metallic gold accents
+
+Use elegant typography, sophisticated gradients, subtle reflections, glass effects, cinematic lighting, and carefully controlled glow.
+
+Avoid excessive neon, clutter, childish illustrations, generic templates, and overly rounded cartoon-style interfaces.
+
+Create a cohesive design system for the entire game.
+
+# 4. GAME STORY AND CORE CONCEPT
+
+The player begins as an ambitious entrepreneur with limited capital.
+
+They start with:
+
+- $25,000 virtual starting capital
+- A small rented office
+- No employees
+- No established business empire
+- No international presence
+- A basic company reputation
+
+The player's objective is to build a global business conglomerate.
+
+The player must:
+
+- Establish businesses.
+- Hire and manage employees.
+- Generate revenue.
+- Control expenses.
+- Expand operations.
+- Open branches.
+- Purchase properties.
+- Invest in new industries.
+- Compete with rival companies.
+- Acquire businesses.
+- Expand into international markets.
+- Build a prestigious headquarters.
+- Become one of the world's most influential business magnates.
+
+The game must combine active management and passive progression.
+
+Target gameplay balance: approximately 70% passive business progression and 30% active strategic interaction.
+
+The player should always have something meaningful to do.
+
+# 5. FIRST-TIME EXPERIENCE
+
+Create a premium onboarding journey.
+
+The first launch should include:
+
+### A. Cinematic splash screen
+
+- Full-screen midnight-black background.
+- Reveal the EMPIREVERSE brand.
+- Animated global orbit lines.
+- Subtle blue and gold lighting.
+- Elegant logo animation.
+- Cinematic sound effect.
+- Smooth transition into the main menu.
+
+### B. Account setup
+
+Support:
+
+- Guest account.
+- Google sign-in.
+- Account linking.
+- Cloud save where configured.
+- Privacy policy.
+- Terms and conditions.
+
+Never force unnecessary registration before the player can experience the game.
+
+### C. Introduction cinematic
+
+Show a cinematic sequence of a modern global city.
+
+The camera moves through the skyline, reveals a premium corporate tower, and transitions into the player's starting office.
+
+Introduce the story:
+
+"Every empire begins with an idea. Every great leader starts somewhere. Your journey begins today."
+
+### D. Interactive tutorial
+
+Introduce:
+
+1. The player's company.
+2. Starting capital.
+3. First business.
+4. First employee.
+5. First revenue.
+6. Business expansion.
+7. Headquarters.
+8. Global ambitions.
+
+Make the tutorial interactive and skippable.
+
+# 6. MAIN MENU
+
+Create an exceptionally premium main menu.
+
+The background should feature a cinematic 3D global city with:
+
+- Moving traffic.
+- Animated building lights.
+- Aircraft in the sky.
+- Moving clouds.
+- Water reflections.
+- Day and night ambience.
+- Subtle environmental motion.
+
+Main menu options:
+
+- Continue Empire
+- New Game
+- My Empire
+- Global Map
+- Settings
+- Achievements
+- Leaderboards
+- About AMBITION
+
+Display:
+
+- Player profile.
+- Player level.
+- Company name.
+- Net worth.
+- Current cash.
+- Reputation.
+- Current empire rank.
+
+Every button must have a satisfying press animation and sound.
+
+# 7. THE 3D GAME WORLD
+
+Create a visually impressive 3D business environment.
+
+The world should feel alive, populated, and believable.
+
+Initial city:
+
+**Dubai**
+
+Future cities:
+
+- Mumbai
+- New York
+- Singapore
+- London
+- Tokyo
+- Paris
+- Hong Kong
+- Los Angeles
+
+Build the world so additional cities can be added without rewriting the core systems.
+
+The Dubai environment should feature:
+
+- Modern skyscrapers.
+- Corporate buildings.
+- Shopping districts.
+- Hotels.
+- Restaurants.
+- Roads.
+- Traffic.
+- Waterfront areas.
+- Commercial properties.
+- Airports.
+- Construction zones.
+
+Include:
+
+- Dynamic camera movement.
+- Zoom controls.
+- Pan controls.
+- Building selection.
+- Location selection.
+- Business markers.
+- Expansion opportunities.
+- Day/night cycle.
+- Weather variations where performance allows.
+
+The player should be able to explore and interact with the city.
+
+If the full open-world environment is too expensive for the first release, build a detailed explorable district first and expand it through modular environments.
+
+# 8. BUSINESS INDUSTRIES
+
+Implement a modular business system supporting these industries.
+
+### Retail and Shopping
+- Convenience stores
+- Supermarkets
+- Shopping malls
+- Fashion stores
+- Luxury retail
+
+### Food and Hospitality
+- Cafes
+- Restaurants
+- Fast-food chains
+- Hotels
+- Luxury resorts
+
+### Technology
+- Software companies
+- IT services
+- Electronics
+- AI companies
+- Technology manufacturing
+
+### Logistics and Transportation
+- Delivery companies
+- Warehouses
+- Freight services
+- Trucking companies
+- Shipping companies
+
+### Real Estate
+- Residential properties
+- Commercial buildings
+- Office towers
+- Shopping complexes
+- Luxury apartments
+
+### Manufacturing
+- Factories
+- Consumer goods
+- Industrial equipment
+- Automobile manufacturing
+
+### Finance
+- Investment firms
+- Financial services
+- Insurance companies
+- Asset management
+
+### Aviation
+- Private aviation
+- Charter companies
+- Airline operations
+- Cargo aviation
+
+### Energy
+- Renewable energy
+- Power generation
+- Energy distribution
+
+### Luxury and Lifestyle
+- Luxury brands
+- Premium fashion
+- Supercar dealerships
+- Lifestyle companies
+
+Each business must have its own:
+
+- Purchase price.
+- Setup cost.
+- Operating expenses.
+- Revenue model.
+- Profit margins.
+- Staffing requirements.
+- Upgrade levels.
+- Customer demand.
+- Reputation.
+- Productivity.
+- Growth potential.
+- Business risks.
+
+# 9. BUSINESS MANAGEMENT SYSTEM
+
+Build a functional business management engine.
+
+The player must be able to:
+
+- Establish a business.
+- Select a location.
+- Set business names.
+- Purchase inventory.
+- Hire employees.
+- Set prices.
+- Manage expenses.
+- Upgrade equipment.
+- Improve service quality.
+- Expand operating hours.
+- Open new branches.
+- View financial reports.
+- Close or sell businesses.
+
+Display realistic business metrics:
+
+- Revenue
+- Gross profit
+- Operating expenses
+- Net profit
+- Cash flow
+- Customer satisfaction
+- Inventory
+- Productivity
+- Market share
+- Business valuation
+
+Business performance must be affected by player decisions.
+
+For example:
+
+Increasing prices may improve margins but reduce demand.
+
+Hiring more employees may improve service but increase payroll expenses.
+
+Expanding too quickly may create cash-flow problems.
+
+Make management decisions meaningful.
+
+# 10. EMPLOYEE MANAGEMENT
+
+Create a realistic employee system.
+
+Employee roles:
+
+- Sales Executive
+- Accountant
+- HR Manager
+- Operations Manager
+- Marketing Manager
+- Branch Manager
+- General Manager
+- Chief Financial Officer
+- Chief Operating Officer
+- Chief Executive Officer
+
+Every employee should have:
+
+- Name.
+- Profile picture or character model.
+- Designation.
+- Salary.
+- Skills.
+- Productivity.
+- Experience.
+- Performance.
+- Satisfaction.
+- Attendance.
+- Promotion eligibility.
+
+Allow the player to:
+
+- Recruit employees.
+- Review candidates.
+- Hire and terminate staff.
+- Assign roles.
+- Increase salaries.
+- Promote employees.
+- Train employees.
+- Assign managers.
+- Monitor performance.
+
+Create a premium recruitment interface with animated candidate cards and detailed employee profiles.
+
+# 11. HEADQUARTERS
+
+The headquarters should be one of the most impressive parts of the game.
+
+Progression:
+
+1. Small rented office.
+2. Modern business office.
+3. Corporate office floor.
+4. Premium headquarters.
+5. Corporate skyscraper.
+6. International empire headquarters.
+
+Include:
+
+- Reception.
+- Executive office.
+- Boardroom.
+- Employee workspace.
+- Finance department.
+- HR department.
+- Operations department.
+- CEO cabin.
+- Conference room.
+
+Allow the player to upgrade the headquarters.
+
+Show visual improvements as the headquarters levels up.
+
+The player should feel proud of their progress.
+
+# 12. GLOBAL MAP AND EXPANSION
+
+Create an interactive world map.
+
+The player should be able to:
+
+- View unlocked cities.
+- Discover new markets.
+- Open international branches.
+- Compare city demand.
+- Review competition.
+- Evaluate expansion costs.
+- Travel between cities.
+- Track international revenue.
+
+Each city must have different market characteristics.
+
+Examples:
+
+- Dubai: luxury, tourism, real estate.
+- Mumbai: retail, finance, services.
+- New York: finance, technology, luxury.
+- Singapore: logistics, finance, trade.
+- London: finance, hospitality, real estate.
+- Tokyo: technology, manufacturing, retail.
+
+Use configurable data rather than hardcoding city behavior into individual screens.
+
+# 13. ECONOMY AND FINANCIAL SIMULATION
+
+Build a connected financial engine.
+
+Financial indicators:
+
+- Cash balance.
+- Total assets.
+- Total liabilities.
+- Net worth.
+- Business valuation.
+- Revenue.
+- Expenses.
+- Net profit.
+- Monthly growth.
+- Market share.
+- Reputation.
+
+Implement:
+
+- Business operating expenses.
+- Employee payroll.
+- Rent.
+- Inventory costs.
+- Maintenance.
+- Taxes as simplified game mechanics.
+- Loans.
+- Interest.
+- Investment returns.
+- Acquisitions.
+- Property appreciation.
+- Economic cycles.
+
+Introduce random but balanced economic events:
+
+- Market boom.
+- Recession.
+- Supply shortages.
+- New competitor.
+- Demand increase.
+- Interest rate changes.
+- Seasonal demand.
+- Industry disruption.
+
+Create a financial dashboard with premium charts and meaningful statistics.
+
+Every displayed figure must be derived from actual game state.
+
+# 14. IDLE PROGRESSION
+
+Businesses should continue generating revenue when the player is away.
+
+Implement:
+
+- Offline earnings.
+- Server-authoritative timestamps where a backend is available.
+- A configurable offline earning limit, initially eight hours.
+- Revenue calculations.
+- Expense deductions.
+- Offline summary screen.
+
+When the player returns, show a premium animated report:
+
+"Welcome Back, CEO."
+
+Display:
+
+- Revenue earned.
+- Expenses paid.
+- Net profit.
+- Business performance.
+- Important events.
+- Pending decisions.
+
+Allow the player to collect the earnings.
+
+Prevent simple clock manipulation from creating unlimited rewards.
+
+# 15. COMPETITORS AND ACQUISITIONS
+
+Create AI-controlled rival companies.
+
+Each competitor should have:
+
+- Company name.
+- Industry.
+- Capital.
+- Market share.
+- Reputation.
+- Expansion strategy.
+- Business portfolio.
+
+Competitors should react to the player's expansion.
+
+Implement:
+
+- Market competition.
+- Price competition.
+- Business acquisitions.
+- Mergers.
+- Takeovers.
+- Strategic investments.
+
+Create an acquisition negotiation interface.
+
+The player should be able to review financial information before acquiring another company.
+
+# 16. PLAYER PROGRESSION
+
+Implement:
+
+- Player XP.
+- Player levels.
+- Company reputation.
+- Business milestones.
+- Achievements.
+- Unlockable industries.
+- Unlockable cities.
+- Headquarters upgrades.
+- Prestige rewards.
+
+Example achievements:
+
+- First Business.
+- First Employee.
+- First $100K.
+- Millionaire.
+- First International Branch.
+- First Acquisition.
+- Billionaire.
+- Global Conglomerate.
+
+Provide satisfying visual and audio feedback for achievements.
+
+# 17. LUXURY LIFESTYLE
+
+As the player's wealth grows, unlock lifestyle experiences.
+
+Include:
+
+- Luxury apartments.
+- Mansions.
+- Supercars.
+- Private jets.
+- Yachts.
+- Luxury offices.
+- Premium watches.
+- Exclusive properties.
+
+These should be optional rewards and progression goals.
+
+Do not make lifestyle purchases mandatory for business success.
+
+# 18. PREMIUM UI AND UX DESIGN
+
+This is one of the highest priorities.
+
+The game must look like a premium commercial product.
+
+Create a complete design system.
+
+### Design language
+
+- Deep midnight backgrounds.
+- Electric blue accents.
+- Cyan highlights.
+- Metallic gold for prestige.
+- Platinum typography.
+- Elegant glass panels.
+- Subtle shadows.
+- Carefully controlled lighting.
+- High-quality icons.
+- Consistent spacing.
+- Sophisticated micro-interactions.
+
+### Navigation
+
+Use a clean mobile navigation system with:
+
+- Home
+- Empire
+- Businesses
+- City
+- Finance
+- Profile
+
+Avoid overcrowding the screen.
+
+### UI components
+
+Create:
+
+- Premium cards.
+- Animated buttons.
+- Interactive graphs.
+- Business panels.
+- Employee cards.
+- Financial widgets.
+- Progress indicators.
+- Notification banners.
+- Modal dialogs.
+- Bottom sheets.
+- Confirmation screens.
+- Tooltips.
+- Achievement popups.
+
+### UX requirements
+
+- Every action should provide feedback.
+- Use clear labels and icons.
+- Make important actions easy to find.
+- Use confirmation for destructive actions.
+- Provide helpful empty states.
+- Prevent accidental purchases.
+- Provide readable financial summaries.
+- Support different Android screen sizes.
+- Respect system accessibility settings.
+- Support touch-friendly controls.
+
+Do not sacrifice usability for visual effects.
+
+# 19. LOADING SCREEN
+
+Create an extraordinary loading experience.
+
+Visual concept:
+
+A dark cinematic background with a rotating 3D Earth.
+
+Show:
+
+- EMPIREVERSE logo.
+- Global orbit animation.
+- City lights appearing on the Earth.
+- Animated loading progress.
+- Elegant particle effects.
+- Premium typography.
+
+Loading messages can include:
+
+- Preparing Your Empire.
+- Connecting Global Markets.
+- Analyzing Business Opportunities.
+- Building Your Future.
+- Preparing Your Headquarters.
+
+The loading progress must represent real initialization progress wherever possible.
+
+Do not show a fake percentage that remains stuck or completes before initialization.
+
+Provide smooth transitions into the game.
+
+# 20. SPLASH SCREEN
+
+Create a separate native launch splash screen.
+
+It should:
+
+- Display the official EMPIREVERSE branding.
+- Use a clean premium background.
+- Animate the logo reveal.
+- Transition into the cinematic loading screen.
+
+The splash screen should load quickly and follow Android launch-screen requirements.
+
+# 21. ANIMATIONS AND VISUAL EFFECTS
+
+Create polished animations throughout the application.
+
+Required animations:
+
+- Logo reveal.
+- Screen transitions.
+- Button press feedback.
+- Card entrance.
+- Currency count-up.
+- Revenue collection.
+- Achievement unlock.
+- Business purchase.
+- Employee recruitment.
+- Level-up.
+- Map transitions.
+- Building upgrades.
+- Camera movement.
+- City environmental animations.
+- Notification entrance.
+- Modal opening and closing.
+- Loading transitions.
+
+Use:
+
+- Smooth easing.
+- Subtle motion blur where supported.
+- Particle effects.
+- Reflections.
+- Ambient lighting.
+- Dynamic shadows.
+- Carefully controlled depth effects.
+
+Use animations to communicate actions and progress, not merely to decorate screens.
+
+# 22. CINEMATIC SCENES
+
+Create cinematic scenes for important milestones.
+
+Examples:
+
+### First Business
+Camera moves toward the selected commercial property. The company sign appears and the business opens.
+
+### First Employee
+The candidate enters the recruitment scene, accepts the offer, and appears in the employee roster.
+
+### First Headquarters Upgrade
+Show a cinematic transformation from the old office to the upgraded office.
+
+### First Million
+Show a premium achievement reveal with financial celebration effects.
+
+### First International Expansion
+Show an animated world map connecting the new city to the player's empire.
+
+### Major Acquisition
+Show a corporate agreement cinematic and company acquisition announcement.
+
+Make these scenes skippable.
+
+# 23. BACKGROUND MUSIC AND SOUND DESIGN
+
+Audio is essential to the experience.
+
+Create an original soundtrack or use properly licensed music.
+
+### Main menu soundtrack
+Premium cinematic orchestral-electronic music.
+
+### City ambience
+Subtle traffic, distant aircraft, wind, and urban ambience.
+
+### Office ambience
+Soft office atmosphere, keyboard sounds, elevator sounds, and distant conversations.
+
+### Business sounds
+Cash register, delivery, machinery, customer activity, and office operations.
+
+### Interface sounds
+- Button tap.
+- Menu selection.
+- Successful purchase.
+- Insufficient funds.
+- Notification.
+- Achievement unlock.
+- Level-up.
+- Revenue collection.
+- Business opening.
+- Expansion confirmation.
+
+### Music variations
+
+Create distinct sound identities for:
+
+- Main menu.
+- City exploration.
+- Business management.
+- Headquarters.
+- Financial success.
+- Major achievements.
+- Cinematic events.
+
+Requirements:
+
+- Smooth music transitions.
+- Separate music and sound-effect volume.
+- Mute controls.
+- Audio settings.
+- No abrupt volume spikes.
+- Avoid repetitive sound effects.
+- Support Android audio focus appropriately.
+
+Use original generated audio, commissioned audio, or properly licensed audio assets. Never use commercial songs without permission.
+
+If audio files are not yet available, create a clean audio architecture with temporary original procedural sound effects and clearly documented replacement points.
+
+# 24. SETTINGS
+
+Create a complete settings area.
+
+Include:
+
+- Music volume.
+- Sound-effects volume.
+- Graphics quality.
+- Frame-rate preference.
+- Camera sensitivity.
+- Vibration.
+- Notifications.
+- Language.
+- Cloud save status.
+- Account management.
+- Privacy policy.
+- Terms and conditions.
+- Delete account where applicable.
+- Reset game with strong confirmation.
+
+# 25. ABOUT PAGE — AMBITION
+
+Create a dedicated, premium About page.
+
+This page is extremely important because it must properly credit the company behind the game.
+
+**Company / Brand Name: AMBITION**
+
+Use the AMBITION logo that I have uploaded with this prompt as the official company logo.
+
+Important logo instructions:
+
+- Use the exact uploaded logo asset.
+- Do not redesign the logo.
+- Do not replace it with a generated approximation.
+- Preserve its original proportions.
+- Preserve its white and blue gradient design.
+- Display it clearly against a dark background.
+- Use high-resolution rendering.
+- Create appropriate image resources for different screen densities.
+- If the original uploaded file is not available to the Android project, request it rather than inventing another logo.
+
+### About page design
+
+Create an elegant dark premium page.
+
+At the top:
+
+Display the AMBITION logo prominently.
+
+Below it:
+
+**AMBITION**
+
+*Driven by Vision. Built for the Future.*
+
+Then display:
+
+**EMPIREVERSE**
+
+GLOBAL BUSINESS EMPIRE
+
+*Build an Empire. Own the World.*
+
+### Official credit text
+
+"EMPIREVERSE is a business simulation experience developed and presented by AMBITION.
+
+Built around ambition, strategy, innovation, and the spirit of entrepreneurship, EMPIREVERSE invites players to build businesses, manage global operations, explore international markets, and create their own business empires.
+
+Our vision is to create immersive digital experiences that inspire players to think bigger, make smarter decisions, and explore limitless possibilities."
+
+### Credits section
+
+Display:
+
+- Created & Developed by: AMBITION
+- Game Title: EMPIREVERSE
+- Genre: Business Tycoon & Empire Simulator
+- Platform: Android
+- Version: Dynamically read from the installed application.
+- Copyright: © AMBITION. All rights reserved.
+
+Do not invent a legal company registration name, address, website, or contact details.
+
+If those details are not supplied, omit them.
+
+### About page animation
+
+- Smooth logo reveal.
+- Subtle blue gradient animation.
+- Elegant scrolling.
+- Premium page transitions.
+- Minimal particle details.
+- Beautiful typography.
+
+The About page must feel like a real technology and gaming brand presentation.
+
+# 26. DATABASE AND CLOUD SAVE
+
+Use Firebase where supported.
+
+Potential services:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase App Check.
+- Firebase Analytics.
+- Firebase Crashlytics.
+
+Create a modular data model for:
+
+- Players.
+- Accounts.
+- Businesses.
+- Employees.
+- Properties.
+- Transactions.
+- Investments.
+- Achievements.
+- Inventory.
+- Purchases.
+- Player progression.
+- Settings.
+- Cloud saves.
+
+Use local persistence for offline gameplay.
+
+Implement cloud synchronization when configured.
+
+Use unique transaction identifiers and server-side validation for sensitive currency and purchase operations.
+
+Never trust the client as the final authority for real-money purchases or competitive rankings.
+
+# 27. IN-GAME CURRENCIES AND MONETIZATION
+
+Use two virtual currencies:
+
+**TYCOON CASH**
+The main game currency used for business operations.
+
+**GOLD**
+A premium optional currency.
+
+Potential monetization:
+
+- Optional currency packs.
+- Cosmetic items.
+- Premium office designs.
+- Vehicle customization.
+- Special headquarters themes.
+- Optional VIP subscription.
+- Rewarded advertisements.
+- Starter packs.
+
+Requirements:
+
+- Use Google Play Billing for real-money purchases.
+- Validate purchases securely.
+- Deliver purchased items only after verified transactions.
+- Provide purchase restoration where required.
+- Never make essential gameplay pay-to-win.
+- Clearly display real-money prices.
+- Avoid deceptive timers or misleading offers.
+- Never charge players without explicit confirmation.
+
+Do not implement real-money purchases until the billing integration and verification flow are correctly configured.
+
+# 28. PERFORMANCE AND ANDROID OPTIMIZATION
+
+Target high-end visual quality while supporting a wide range of Android devices.
+
+Implement:
+
+- Adaptive graphics quality.
+- Efficient texture loading.
+- LOD systems where supported.
+- Asset streaming.
+- Memory management.
+- Efficient 3D rendering.
+- Background task management.
+- Battery-conscious rendering.
+- Smooth scrolling.
+- Responsive layouts.
+- Crash handling.
+- Loading error recovery.
+
+Aim for:
+
+- 60 FPS on capable devices.
+- A stable lower frame-rate mode on weaker devices.
+- No unnecessary background rendering.
+- No excessive memory usage.
+- No freezing during screen transitions.
+
+Use low, medium, high, and ultra graphics presets where feasible.
+
+# 29. SECURITY AND DATA INTEGRITY
+
+Implement:
+
+- Secure authentication.
+- Safe cloud data access.
+- Database access rules.
+- Server-side validation for important transactions.
+- Purchase verification.
+- Protection against duplicate rewards.
+- Basic anti-cheat validation.
+- Secure account deletion.
+- Proper error handling.
+
+Never store private secrets in the Android application.
+
+Never allow users to create unlimited currency through simple client-side manipulation.
+
+# 30. PROJECT ARCHITECTURE
+
+Create clean modules with separation of concerns.
+
+Suggested structure:
+
+app/
+- MainActivity
+- Application
+- Navigation
+- Theme
+- DependencyInjection
+
+core/
+- Models
+- Database
+- Network
+- Storage
+- Audio
+- Graphics
+- Common
+- Utilities
+
+game/
+- GameEngine
+- GameState
+- GameLoop
+- World
+- Camera
+- Environment
+- Economy
+- Business
+- Employees
+- Properties
+- Inventory
+- Market
+- Competition
+- Progression
+- Achievements
+- Events
+
+features/
+- Splash
+- Loading
+- Onboarding
+- Authentication
+- MainMenu
+- Dashboard
+- Empire
+- BusinessManagement
+- EmployeeManagement
+- GlobalMap
+- Headquarters
+- Finance
+- Lifestyle
+- Achievements
+- Settings
+- About
+
+data/
+- Repositories
+- LocalDataSource
+- RemoteDataSource
+- Firebase
+- Synchronization
+
+assets/
+- Logos
+- Textures
+- Models
+- Animations
+- Music
+- SoundEffects
+- Fonts
+- Icons
+
+Use a maintainable architecture and avoid placing all game logic inside UI components.
+
+# 31. REQUIRED SCREENS
+
+Build the following screens:
+
+1. Native splash.
+2. Cinematic loading.
+3. Onboarding.
+4. Login and guest access.
+5. Main menu.
+6. Player profile.
+7. Empire dashboard.
+8. 3D city.
+9. Global map.
+10. Business discovery.
+11. Business details.
+12. Business management.
+13. Employee recruitment.
+14. Employee profile.
+15. Headquarters.
+16. Finance dashboard.
+17. Investment.
+18. Loans.
+19. Properties.
+20. Inventory.
+21. Competitors.
+22. Acquisitions.
+23. Achievements.
+24. Notifications.
+25. Lifestyle.
+26. In-game store.
+27. Settings.
+28. About AMBITION.
+29. Privacy policy.
+30. Terms and conditions.
+
+Each screen must have a clear purpose and working navigation.
+
+# 32. FIRST PLAYABLE VERSION — MVP
+
+Do not try to build every advanced feature before the core gameplay works.
+
+The first playable version must include:
+
+- Premium splash screen.
+- Cinematic loading screen.
+- Main menu.
+- Guest gameplay.
+- Player profile.
+- One detailed city environment.
+- Three functioning business types.
+- Business purchasing.
+- Business revenue.
+- Operating expenses.
+- Six employee roles.
+- Employee recruitment.
+- Three headquarters levels.
+- Basic financial dashboard.
+- Business upgrades.
+- Offline earnings.
+- Persistent game save.
+- Sound and music controls.
+- About AMBITION page with the uploaded logo.
+
+The three initial business types should be:
+
+1. Convenience Store.
+2. Cafe.
+3. Technology Startup.
+
+Make sure these three businesses are genuinely playable before adding more industries.
+
+# 33. DEVELOPMENT PHASES
+
+Follow this implementation sequence.
+
+### PHASE 1 — BRAND AND FOUNDATION
+
+- Create the Android project.
+- Establish the application architecture.
+- Implement the brand theme.
+- Implement the official EMPIREVERSE identity.
+- Add the AMBITION logo to the asset system.
+- Build the splash screen.
+- Build the loading screen.
+- Build the main navigation.
+- Build the About page.
+
+Deliverable: A beautiful, working branded Android application.
+
+### PHASE 2 — GAMEPLAY FOUNDATION
+
+- Implement player profile.
+- Implement starting capital.
+- Implement game state.
+- Implement persistent storage.
+- Implement the first city environment.
+- Implement the first three businesses.
+- Implement purchase and upgrade logic.
+- Implement revenue and expenses.
+
+Deliverable: A genuinely playable business simulator.
+
+### PHASE 3 — BUSINESS MANAGEMENT
+
+- Implement employee recruitment.
+- Implement staffing.
+- Implement inventory.
+- Implement customer demand.
+- Implement business performance.
+- Implement financial reporting.
+- Implement headquarters progression.
+
+Deliverable: A functional management simulator.
+
+### PHASE 4 — WORLD EXPANSION
+
+- Build global map.
+- Implement city unlocks.
+- Implement international expansion.
+- Implement property ownership.
+- Implement competitor companies.
+- Implement acquisitions.
+
+Deliverable: A growing business empire.
+
+### PHASE 5 — PREMIUM EXPERIENCE
+
+- Add advanced 3D scenes.
+- Add cinematic milestone animations.
+- Add environmental effects.
+- Add music and sound.
+- Add premium UI micro-interactions.
+- Add achievements.
+- Add luxury lifestyle features.
+
+Deliverable: A polished premium game experience.
+
+### PHASE 6 — CLOUD AND COMMERCE
+
+- Implement account linking.
+- Implement cloud saves.
+- Implement secure purchase infrastructure.
+- Implement in-game shop.
+- Implement analytics and crash reporting.
+- Implement optional rewarded advertising.
+
+Deliverable: A commercially prepared application foundation.
+
+### PHASE 7 — TESTING AND RELEASE
+
+- Test all navigation.
+- Test every button.
+- Test game economy.
+- Test save and restore.
+- Test offline progression.
+- Test multiple Android screen sizes.
+- Test low-end devices.
+- Test app lifecycle.
+- Fix crashes.
+- Fix performance issues.
+- Prepare release configuration.
+- Prepare Google Play assets.
+
+Deliverable: A stable release candidate.
+
+# 34. TESTING REQUIREMENTS
+
+After every development phase:
+
+1. Build the application.
+2. Check compiler errors.
+3. Check runtime errors.
+4. Test navigation.
+5. Test all interactive controls.
+6. Test data persistence.
+7. Test relevant business calculations.
+8. Test screen responsiveness.
+9. Test animation performance.
+10. Fix discovered problems before proceeding.
+
+Do not claim a feature works unless it has actually been implemented and tested.
+
+Create automated tests for important financial calculations and game progression rules.
+
+# 35. FINAL QUALITY STANDARD
+
+The final experience should feel like a premium mobile game produced by a professional studio.
+
+The player should feel that they are building a real international business empire.
+
+The interface should feel luxurious.
+
+The city should feel alive.
+
+The economy should feel meaningful.
+
+The animations should feel polished.
+
+The sound should feel immersive.
+
+The progression should feel rewarding.
+
+The application should feel cohesive from its first launch to its final screen.
+
+**Do not compromise the quality of the game just to generate more screens. A smaller, fully functional and beautiful game is better than a massive collection of nonfunctional placeholders.**
+
+# 36. YOUR FIRST TASK
+
+Begin by analyzing this complete specification.
+
+Then:
+
+1. Confirm the Android project architecture.
+2. Establish the EMPIREVERSE design system.
+3. Prepare the AMBITION logo asset integration.
+4. Build the splash screen.
+5. Build the cinematic loading screen.
+6. Build the main menu.
+7. Build the About AMBITION page.
+8. Create the initial game architecture.
+9. Build the first playable business simulation.
+10. Verify that the project compiles and runs.
+
+Start implementation immediately.
+
+Do not respond with only a development plan or a description of what you could build.
+
+**Generate the actual project files, implement the first working version, run available checks, and continue developing the game in phases.**
+
+The final product must be branded:
+
+# EMPIREVERSE
+### GLOBAL BUSINESS EMPIRE
+
+*Build an Empire. Own the World.*
+
+**Created & Developed by AMBITION.**

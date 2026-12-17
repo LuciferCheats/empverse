@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player empire profile and progression state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "ceoName": { "type": "string", "description": "Player CEO display name." },
+        "companyName": { "type": "string", "description": "Player conglomerate name." },
+        "email": { "type": "string", "description": "Optional verified Google email." },
+        "level": { "type": "integer", "description": "Current CEO level." },
+        "xp": { "type": "integer", "description": "Accumulated player XP." },
+        "reputation": { "type": "integer", "description": "Corporate reputation score (0-100)." },
+        "cash": { "type": "number", "description": "Current Tycoon Cash balance." },
+        "gold": { "type": "integer", "description": "Current Gold balance." },
+        "netWorth": { "type": "number", "description": "Calculated total empire net worth." },
+        "hqLevel": { "type": "integer", "description": "Headquarters progression tier (1-6)." },
+        "activeCityId": { "type": "string", "description": "Currently focused city ID." },
+        "loanBalance": { "type": "number", "description": "Active corporate loan principal." },
+        "unlockedCities": { "type": "array", "description": "Unlocked global city IDs." },
+        "unlockedAchievements": { "type": "array", "description": "Unlocked achievement IDs." },
+        "ownedLuxuryIds": { "type": "array", "description": "Purchased lifestyle asset IDs." },
+        "ownedPropertyIds": { "type": "array", "description": "Purchased real estate asset IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last save." }
+      },
+      "required": [
+        "userId", "ceoName", "companyName", "level", "xp", "reputation",
+        "cash", "gold", "netWorth", "hqLevel", "activeCityId", "loanBalance",
+        "unlockedCities", "unlockedAchievements", "ownedLuxuryIds", "ownedPropertyIds",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BusinessRecord": {
+      "title": "BusinessRecord",
+      "description": "An individual business unit owned by the player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "industry": { "type": "string" },
+        "typeId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "plotId": { "type": "string" },
+        "level": { "type": "integer" },
+        "priceMultiplier": { "type": "number" },
+        "inventory": { "type": "integer" },
+        "maxInventory": { "type": "integer" },
+        "customerSatisfaction": { "type": "integer" },
+        "productivity": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "valuation": { "type": "number" },
+        "revenuePerHour": { "type": "number" },
+        "expensePerHour": { "type": "number" },
+        "open24Hours": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "industry", "typeId", "cityId", "plotId",
+        "level", "priceMultiplier", "inventory", "maxInventory",
+        "customerSatisfaction", "productivity", "purchasePrice",
+        "valuation", "revenuePerHour", "expensePerHour", "open24Hours",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "EmployeeRecord": {
+      "title": "EmployeeRecord",
+      "description": "An employee hired into the player's conglomerate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "businessId": { "type": "string" },
+        "salaryPerHour": { "type": "number" },
+        "skill": { "type": "integer" },
+        "productivity": { "type": "integer" },
+        "experience": { "type": "integer" },
+        "performance": { "type": "integer" },
+        "satisfaction": { "type": "integer" },
+        "level": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "role", "businessId", "salaryPerHour",
+        "skill", "productivity", "experience", "performance",
+        "satisfaction", "level", "createdAt", "updatedAt"
+      ]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Financial ledger entry for revenue, purchases, payroll, or loans.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "income": { "type": "boolean" },
+        "cityId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "amount", "income", "cityId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Player profile and empire progression document."
+    },
+    "/users/{userId}/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessRecord" },
+      "description": "Businesses owned by the player."
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/EmployeeRecord" },
+      "description": "Employees managed by the player."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Immutable financial transaction ledger."
+    }
+  }
+}
